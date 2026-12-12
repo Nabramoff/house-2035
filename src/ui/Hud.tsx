@@ -36,26 +36,41 @@ function WakeRoom() {
 const touchDevice = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
 
 /** One line on how to move, until the visitor has moved. */
+// One line of help per view, shown until the visitor starts moving (or for a while).
+const hintSeen = new Set<string>();
+const HINTS = {
+  walk: touchDevice
+    ? 'Drag to look around. Tap the floor to walk there, or hold the lower left corner to move.'
+    : 'Drag to look around. Click the floor to walk there, or use W A S D. Double-click for mouse look.',
+  dollhouse: touchDevice
+    ? 'Drag to turn the house, pinch to zoom. Tap a room to go in.'
+    : 'Drag to turn the house, scroll to zoom. Click a room to go in.',
+};
+
 function Hint() {
-  const [show, setShow] = useState(true);
+  const view = useStore((s) => s.view);
+  return <HintLine key={view} mode={view} />;
+}
+
+function HintLine({ mode }: { mode: 'walk' | 'dollhouse' }) {
+  const [show, setShow] = useState(() => !hintSeen.has(mode));
   const gliding = useStore((s) => s.gliding);
   const tour = useStore((s) => s.tour.active);
   useEffect(() => {
+    if (!show) return;
     const t0 = performance.now();
     const id = window.setInterval(() => {
-      const moved = input.keys.size > 0 || input.dragging || input.locked || input.joyX !== 0;
-      if (moved || performance.now() - t0 > 14000) setShow(false);
+      const age = performance.now() - t0;
+      const moved = input.keys.size > 0 || input.dragging || input.locked || input.joyX !== 0 || input.wheel !== 0;
+      if ((moved && age > 800) || age > 14000) {
+        hintSeen.add(mode);
+        setShow(false);
+      }
     }, 250);
     return () => clearInterval(id);
-  }, []);
+  }, [show, mode]);
   if (!show || gliding || tour) return null;
-  return (
-    <div className="hint">
-      {touchDevice
-        ? 'Drag to look around. Tap the floor to walk there, or hold the lower left corner to move.'
-        : 'Drag to look around. Click the floor to walk there, or use W A S D. Double-click for mouse look.'}
-    </div>
-  );
+  return <div className="hint">{HINTS[mode]}</div>;
 }
 
 /** The on-screen stick for touch screens. */

@@ -12,6 +12,8 @@ export const input = {
   px: 0,
   py: 0,
   over: false,
+  /** the on-screen stick only makes sense while walking */
+  joyEnabled: true,
 };
 
 type ClickHandler = (x: number, y: number) => void;
@@ -105,13 +107,18 @@ export function attachInput(el: HTMLElement) {
   const touches = new Map<number, { x: number; y: number; sx: number; sy: number; joy: boolean; t: number; moved: number }>();
   const ts = (e: TouchEvent) => {
     for (const t of Array.from(e.changedTouches)) {
-      const joy = t.clientX < window.innerWidth * 0.33 && t.clientY > window.innerHeight * 0.45;
+      const joy = input.joyEnabled && t.clientX < window.innerWidth * 0.33 && t.clientY > window.innerHeight * 0.45;
       touches.set(t.identifier, { x: t.clientX, y: t.clientY, sx: t.clientX, sy: t.clientY, joy, t: performance.now(), moved: 0 });
       if (joy) joyStart?.(t.clientX, t.clientY);
     }
     e.preventDefault();
   };
+  // two fingers on the view pinch to zoom (the dollhouse uses it) instead of turning
+  let pinchD = 0;
+  const lookTouches = () => [...touches.values()].filter((s) => !s.joy);
   const tm = (e: TouchEvent) => {
+    let ldx = 0;
+    let ldy = 0;
     for (const t of Array.from(e.changedTouches)) {
       const s = touches.get(t.identifier);
       if (!s) continue;
@@ -129,9 +136,20 @@ export function attachInput(el: HTMLElement) {
         input.joyY = -jy * k;
         joyMove?.(input.joyX, input.joyY);
       } else {
-        input.lookDX -= dx * 1.3;
-        input.lookDY -= dy * 1.3;
+        ldx += dx;
+        ldy += dy;
       }
+    }
+    const looks = lookTouches();
+    if (looks.length >= 2) {
+      const d = Math.hypot(looks[0].x - looks[1].x, looks[0].y - looks[1].y);
+      if (pinchD > 0) input.wheel -= (d - pinchD) * 4;
+      pinchD = d;
+      for (const s of looks) s.moved += 100;
+    } else if (looks.length === 1) {
+      pinchD = 0;
+      input.lookDX -= ldx * 1.3;
+      input.lookDY -= ldy * 1.3;
     }
     e.preventDefault();
   };
@@ -140,6 +158,7 @@ export function attachInput(el: HTMLElement) {
       const s = touches.get(t.identifier);
       if (!s) continue;
       touches.delete(t.identifier);
+      if (lookTouches().length < 2) pinchD = 0;
       if (s.joy) {
         input.joyX = 0;
         input.joyY = 0;

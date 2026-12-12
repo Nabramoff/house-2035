@@ -7,7 +7,7 @@ Live: https://nabramoff.github.io/house-2035/
 ## Moving around
 
 - Drag to look. Click (or tap) the floor to walk there. W A S D or the arrow keys walk; Shift walks faster. Double-click for mouse look (Esc to leave it).
-- On a phone: drag to look, tap the floor to walk, hold the lower-left corner for a joystick.
+- On a phone: drag to look, tap the floor to walk, hold the lower-left corner for a joystick. In the dollhouse, pinch to zoom.
 - Click a room on the floor plan to go there. Click a marker, or a robot itself, to open its card; the card's button runs that unit's cycle.
 - **Guided tour** visits every unit and room card in walking order, runs each cycle and moves on when the unit has folded away. Pause, Back and Next are in the bar at the bottom.
 - **Dollhouse** lifts the roof off. Room names and status dots (dark asleep, amber awake) sit over the plan; click a room or a dot to go in.
@@ -65,7 +65,7 @@ The first downloads the Poly Haven files into `assets-src/` (ignored by git). Th
 
 ## What it does not do
 
-- The laundry unit leaves folded stacks on the bed or dresser; it does not put clothes away in drawers.
+- The laundry unit leaves folded stacks on the bed; it does not put clothes away in drawers or hang shirts.
 - The shower niche arm squeegees most of the fixed glass panel; the far end and the glass door are out of its reach.
 - The prep arm from the brief (a speculative kitchen arm that cooks) is not built.
 - Sound is deliberately minimal: when it is on, units working near you make a soft motor whir and a muted click as an enclosure opens or closes. It is off by default.

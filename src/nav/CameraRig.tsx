@@ -104,9 +104,24 @@ export function flyTo(pos: THREE.Vector3, q: THREE.Quaternion, then: RigMode, du
 const curPos = new THREE.Vector3();
 const curQuat = new THREE.Quaternion();
 
+/** The view's shape, kept so the dollhouse can frame the whole house on a narrow screen. */
+const view = { aspect: 1.6, fov: 62 };
+let fitRadius = 27;
+
 export function enterDollhouse() {
   const p = new THREE.Vector3();
   const q = new THREE.Quaternion();
+  // On a tall screen, look along the long side of the house and stand back far enough that
+  // its width fits.
+  const halfH = Math.tan(THREE.MathUtils.degToRad(view.fov / 2));
+  const halfW = halfH * view.aspect;
+  if (view.aspect < 1) {
+    rig.orbit.az = -1.2;
+    fitRadius = Math.min(60, Math.max(27, 11.8 / halfW));
+  } else {
+    fitRadius = 27;
+  }
+  rig.orbit.radius = fitRadius;
   orbitPose(p, q);
   setCutaway(true);
   flyTo(p, q, 'dollhouse', 2.0);
@@ -161,6 +176,10 @@ export function CameraRig() {
   useFrame((state, rawDt) => {
     const dt = Math.min(rawDt, 0.05);
     const st = useStore.getState();
+    const cam = state.camera as THREE.PerspectiveCamera;
+    view.aspect = cam.aspect;
+    view.fov = cam.fov;
+    input.joyEnabled = rig.mode === 'walk' || rig.mode === 'glide';
     if (rig.mode === 'walk') {
       // look
       rig.yaw = wrap(rig.yaw - input.lookDX * 0.0024);
@@ -252,7 +271,7 @@ export function CameraRig() {
       const o = rig.orbit;
       o.az -= input.lookDX * 0.004;
       o.polar = Math.max(0.25, Math.min(1.35, o.polar - input.lookDY * 0.003));
-      o.radius = Math.max(11, Math.min(48, o.radius * Math.exp(input.wheel * 0.0012)));
+      o.radius = Math.max(11, Math.min(Math.max(48, fitRadius * 1.3), o.radius * Math.exp(input.wheel * 0.0012)));
       orbitPose(tmpV, tmpQ);
       camera.position.lerp(tmpV, 1 - Math.exp(-dt * 12));
       camera.quaternion.slerp(tmpQ, 1 - Math.exp(-dt * 12));

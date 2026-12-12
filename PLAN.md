@@ -102,6 +102,9 @@ Every robot is one folder under `src/units/<id>/` with its model, state machine,
 - Tone mapping ACES, sRGB output, SMAA, light ambient occlusion at half resolution, bloom only on the status lights. Exposure and per-pass gains live in `src/world/lighting.ts` (`tune`), set to read like a bright listing photograph.
 - The house ships as two files: `house.glb` (entry, great room, exterior) loads before the Enter button; `house-b.glb` (bedroom wing, mudroom, pantry, garage) loads after.
 - Collision is 2D: wall segments and furniture footprints exported from Blender, a 0.25 m circle for the walker.
+- Clicks and the hover ring raycast the full-detail house through a bounding volume tree per mesh (three-mesh-bvh), built a few meshes at a time after each file loads: about 0.1 ms a ray instead of 4 ms.
+- Render resolution adapts: it starts at up to 1.75 device pixels per CSS pixel (1.5 on touch screens) and steps down by 0.25 while the frame rate stays below the display's, then lowers ambient occlusion quality; it steps back up when there is headroom.
+- Small-scale fabric and outdoor textures ship at 512 px, the rest at 1024 px, so the first file plus its textures stays near the 15 MB target before Enter.
 
 ## Asset sources
 

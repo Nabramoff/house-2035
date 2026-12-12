@@ -1,6 +1,6 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useProgress } from '@react-three/drei';
+import { PerformanceMonitor, useProgress } from '@react-three/drei';
 import * as THREE from 'three';
 import { House } from './world/House';
 import { SunLight } from './world/SunLight';
@@ -18,6 +18,12 @@ import { InteriorProbe } from './world/InteriorProbe';
 import { applyLinkEarly, applyLinkLate, readLink, startUrlSync } from './nav/links';
 import { startTourDriver } from './nav/tour';
 import { startSound } from './ui/sound';
+
+// Render resolution adapts to the machine: it starts sharp and steps down while the frame rate
+// stays under the display's, then steps back up when there is headroom.
+const COARSE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
+const DPR_MAX = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, COARSE ? 1.5 : 1.75);
+const DPR_MIN = Math.min(DPR_MAX, COARSE ? 0.85 : 1);
 
 function InputBinder() {
   const gl = useThree((s) => s.gl);
@@ -81,6 +87,25 @@ function Intro() {
 export function App() {
   const ready = useStore((s) => s.ready);
   const [lateDone, setLateDone] = useState(false);
+  const [dpr, setDpr] = useState(DPR_MAX);
+  const [quality, setQuality] = useState<'high' | 'low'>(COARSE ? 'low' : 'high');
+  const dprNow = useRef(DPR_MAX);
+  const decline = () => {
+    const d = dprNow.current;
+    if (d <= DPR_MIN + 1e-3) {
+      setQuality('low');
+      return;
+    }
+    dprNow.current = Math.max(DPR_MIN, Math.round((d - 0.25) * 100) / 100);
+    setDpr(dprNow.current);
+  };
+  const incline = () => {
+    const d = dprNow.current;
+    if (d >= DPR_MAX - 1e-3) return;
+    dprNow.current = Math.min(DPR_MAX, Math.round((d + 0.25) * 100) / 100);
+    setDpr(dprNow.current);
+  };
+  if (import.meta.env.DEV) (window as unknown as { __perf: unknown }).__perf = { dpr, quality };
   useEffect(() => startUrlSync(), []);
   useEffect(() => startTourDriver(), []);
   useEffect(() => startSound(), []);
@@ -93,7 +118,7 @@ export function App() {
     <div className="app">
       <Canvas
         shadows={{ type: THREE.PCFShadowMap }}
-        dpr={[1, 1.75]}
+        dpr={dpr}
         gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
         camera={{ fov: 62, near: 0.05, far: 300, position: [14.3, 1.65, 9.3] }}
         onCreated={({ gl }) => {
@@ -108,8 +133,9 @@ export function App() {
           <Markers />
           <Dollhouse />
           <SunLight />
-          <Post quality="high" />
+          <Post quality={quality} />
         </Suspense>
+        <PerformanceMonitor onDecline={decline} onIncline={incline} />
         <CameraRig />
         <Picker />
         <DayClock />
