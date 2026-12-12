@@ -10,6 +10,10 @@ Options:
   --cams a,b             preview cameras (default all)
   --no-export            skip the GLB export
   --save                 save blender/cache/house.blend for inspection
+  --atlases a,b          bake only these atlases (testing)
+  --passes a,b           bake only these passes (testing)
+  --lm-out DIR           write lightmaps here instead of assets-src/lightmaps (testing)
+  --no-join              bake each object separately (slow; the old path)
 """
 import os
 import sys
@@ -38,6 +42,10 @@ def parse():
     ap.add_argument('--res', type=float, default=1.0, help='lightmap resolution scale')
     ap.add_argument('--hour', type=float, default=16.0, help='preview sun time')
     ap.add_argument('--night', action='store_true', help='preview with lamps on and no sun')
+    ap.add_argument('--atlases', default='')
+    ap.add_argument('--passes', default='')
+    ap.add_argument('--lm-out', default='')
+    ap.add_argument('--no-join', action='store_true')
     return ap.parse_args(argv)
 
 
@@ -114,6 +122,48 @@ def make_lamps(lamps):
         U.coll('lights').objects.link(ob)
 
 
+def orient_outward():
+    """Box-built parts come out of the builders with their faces pointing inward. Cycles bakes from
+    the face normal and three.js culls by winding, so every closed part with negative volume is
+    turned right way out. Open surfaces (walls, floors, downloaded models) are left alone."""
+    import bmesh
+    fixed = parts = 0
+    for ob in bpy.data.objects:
+        if ob.type != 'MESH' or ob.get('uvmode') == 'keep':
+            continue
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bm.faces.ensure_lookup_table()
+        seen = set()
+        flip = []
+        for f in bm.faces:
+            if f.index in seen:
+                continue
+            comp = [f]
+            seen.add(f.index)
+            i = 0
+            while i < len(comp):
+                for e in comp[i].edges:
+                    for y in e.link_faces:
+                        if y.index not in seen:
+                            seen.add(y.index)
+                            comp.append(y)
+                i += 1
+            if not all(e.is_manifold for x in comp for e in x.edges):
+                continue
+            vol = sum(x.calc_center_median().dot(x.normal) * x.calc_area() for x in comp)
+            if vol < -1e-9:
+                flip.extend(comp)
+                parts += 1
+        if flip:
+            bmesh.ops.reverse_faces(bm, faces=flip)
+            bm.to_mesh(ob.data)
+            ob.data.update()
+            fixed += len(flip)
+        bm.free()
+    log('turned %d closed parts (%d faces) right way out' % (parts, fixed))
+
+
 def texture_uvs():
     for ob in bpy.data.objects:
         if ob.type == 'MESH' and ob.get('uvmode', 'box') == 'box':
@@ -168,13 +218,18 @@ def main():
     reset()
     mats.init(ROOT)
     build(args.stage)
+    orient_outward()
     texture_uvs()
     if args.preview:
         preview(args.preview, args.cams, args.hour, args.night)
     if args.bake:
         from hf import bake
         bake.unwrap_all(args.res)
-        bake.bake_all(args.bake, args.res, os.path.join(ROOT, 'assets-src', 'lightmaps'))
+        bake.bake_all(args.bake, args.res, args.lm_out or os.path.join(ROOT, 'assets-src', 'lightmaps'),
+                      passes=[p for p in args.passes.split(',') if p] or None,
+                      atlases=[a for a in args.atlases.split(',') if a] or None,
+                      join=not args.no_join)
+        bake.apply_pending()
     if args.save:
         os.makedirs(os.path.join(ROOT, 'blender', 'cache'), exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'blender', 'cache', 'house.blend'))

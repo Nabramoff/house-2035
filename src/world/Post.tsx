@@ -2,6 +2,13 @@ import { EffectComposer, N8AO, SMAA, ToneMapping, SelectiveBloom } from '@react-
 import { ToneMappingMode, BlendFunction } from 'postprocessing';
 import { useStatusLights } from '../units/shared/statusLight';
 
+// dev only: lets the look be compared live from the console (window.__tm.mode = 7)
+const devRef = import.meta.env.DEV
+  ? (e: unknown) => {
+      if (e) (window as unknown as { __tm: unknown }).__tm = e;
+    }
+  : undefined;
+
 export function Post({ quality }: { quality: 'high' | 'low' }) {
   const lights = useStatusLights();
   return (
@@ -26,7 +33,7 @@ export function Post({ quality }: { quality: 'high' | 'low' }) {
         radius={0.55}
         blendFunction={BlendFunction.ADD}
       />
-      <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+      <ToneMapping ref={devRef} mode={ToneMappingMode.ACES_FILMIC} />
       <SMAA />
     </EffectComposer>
   );

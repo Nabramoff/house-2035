@@ -117,18 +117,31 @@ def driveway():
 
 
 def shrub(name, x, z, r, y=LAWN_Y):
-    """Lumpy shrub: a few overlapping blobs with jittered vertices."""
+    """Clipped shrub: a core and a ring of smaller lumps, each roughened at two scales (the lumps of
+    the clipped outline and the clumps of leaves on them); the leaf texture does the rest."""
+    from mathutils import noise
     parts = []
-    for k in range(RNG.randint(3, 5)):
-        rr = r * RNG.uniform(0.55, 0.85)
-        ox, oz = RNG.uniform(-r * 0.45, r * 0.45), RNG.uniform(-r * 0.45, r * 0.45)
-        oy = rr * RNG.uniform(0.55, 0.9)
+    n = RNG.randint(5, 7)
+    for k in range(n):
+        if k == 0:
+            rr = r * RNG.uniform(0.7, 0.8)
+            ox = oz = 0.0
+            oy = rr * 0.75
+        else:
+            a = 2 * math.pi * k / (n - 1) + RNG.uniform(-0.4, 0.4)
+            d = r * RNG.uniform(0.35, 0.55)
+            rr = r * RNG.uniform(0.42, 0.58)
+            ox, oz = math.cos(a) * d, math.sin(a) * d
+            oy = rr * RNG.uniform(0.6, 1.25)
+        seed = Vector((RNG.uniform(0, 50), RNG.uniform(0, 50), RNG.uniform(0, 50)))
         bm = bmesh.new()
         bmesh.ops.create_icosphere(bm, subdivisions=3, radius=rr)
         for vv in bm.verts:
-            n = vv.co.normalized()
-            vv.co += n * rr * RNG.uniform(-0.12, 0.12)
-            vv.co.z *= 0.8
+            nr = vv.co.normalized()
+            lump = noise.noise(nr * 2.2 + seed) * 0.16
+            clump = noise.noise(nr * 7.0 - seed) * 0.06
+            vv.co += nr * rr * (lump + clump)
+            vv.co.z *= 0.82
         bmesh.ops.translate(bm, verts=bm.verts, vec=U.B(x + ox, y + oy, z + oz))
         for f in bm.faces:
             f.smooth = True

@@ -57,6 +57,10 @@ def export_all(root, raw_path=None):
             ob['role'] = role
         else:
             ob['role'] = 'static' if atlas else 'unbaked'
+    # helper scenes (the lightmap denoiser's) must not reach the file
+    for sc in list(bpy.data.scenes):
+        if sc != bpy.context.scene:
+            bpy.data.scenes.remove(sc)
     raw_path = raw_path or os.path.join(root, 'assets-src', 'house-raw.glb')
     os.makedirs(os.path.dirname(raw_path), exist_ok=True)
     bpy.ops.export_scene.gltf(

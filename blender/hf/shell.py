@@ -443,8 +443,12 @@ def front_door(w, o):
     f, to, head = o['from'], o['to'], o['head']
     def N(d):
         return si * (-t / 2 + d)
-    n0, n1 = N(0.035), N(0.09)
-    out.append(U.box('frontdoor', *lbox(w, f + 0.004, to - 0.004, 0.01, head - 0.004, min(n0, n1), max(n0, n1)),
+    # two skins: the outer face is baked with the exterior and the inner face with the entry, so each
+    # takes its own zone's light levels in the browser (one slab in the entry's atlas lit up like a lamp outdoors)
+    n0, nm, n1 = N(0.035), N(0.0625), N(0.09)
+    out.append(U.box('frontdoor_out', *lbox(w, f + 0.004, to - 0.004, 0.01, head - 0.004, min(n0, nm), max(n0, nm)),
+                     'walnut', zone='exterior', bevel=0.004, segs=2, role='door'))
+    out.append(U.box('frontdoor', *lbox(w, f + 0.004, to - 0.004, 0.01, head - 0.004, min(nm, n1), max(nm, n1)),
                      'walnut', zone=zone_in, bevel=0.004, segs=2, role='door'))
     # frame
     specs = [lbox(w, f - 0.0, f + 0.004, 0, head, min(N(0.03), N(0.1)), max(N(0.03), N(0.1))),

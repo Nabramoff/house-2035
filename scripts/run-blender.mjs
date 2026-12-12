@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BLENDER = process.env.BLENDER || '/Applications/Blender.app/Contents/MacOS/Blender';
-const args = ['-b', '--factory-startup', '--python', path.join(ROOT, 'blender', 'build_house.py'), '--', ...process.argv.slice(2)];
+// --python-exit-code: a Python error must stop the pipeline, not hand stale files to the asset step
+const args = ['-b', '--factory-startup', '--python-exit-code', '1', '--python', path.join(ROOT, 'blender', 'build_house.py'), '--', ...process.argv.slice(2)];
 
 const b = spawnSync(BLENDER, args, { cwd: ROOT, stdio: 'inherit' });
 if (b.status !== 0) process.exit(b.status ?? 1);

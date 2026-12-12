@@ -51,10 +51,32 @@ export function mesh(geo: THREE.BufferGeometry, mat: THREE.Material, shadows = t
   return m;
 }
 
+/** Texture coordinates projected from the box sides, in metres: wood and fabric then show the same
+ *  grain size as on the baked house, whose materials are tiled per metre. */
+function metricUV(g: THREE.BufferGeometry) {
+  const p = g.attributes.position;
+  const n = g.attributes.normal;
+  const uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) {
+    const ax = Math.abs(n.getX(i));
+    const ay = Math.abs(n.getY(i));
+    const az = Math.abs(n.getZ(i));
+    let u: number;
+    let v: number;
+    if (ax >= ay && ax >= az) [u, v] = [p.getZ(i), p.getY(i)];
+    else if (ay >= az) [u, v] = [p.getX(i), p.getZ(i)];
+    else [u, v] = [p.getX(i), p.getY(i)];
+    uv[2 * i] = u;
+    uv[2 * i + 1] = v;
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  return g;
+}
+
 /** Rounded box centred on its own origin. */
 export function rbox(w: number, h: number, d: number, r: number, mat: THREE.Material, seg = 3) {
   const key = `rb${w.toFixed(4)}_${h.toFixed(4)}_${d.toFixed(4)}_${r.toFixed(4)}_${seg}`;
-  return mesh(cached(key, () => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2, h / 2, d / 2))), mat);
+  return mesh(cached(key, () => metricUV(new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2, h / 2, d / 2)))), mat);
 }
 
 /** Cylinder along an axis, centred on its origin. */

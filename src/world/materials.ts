@@ -35,19 +35,32 @@ export function setAnisotropy(a: number) {
   anisotropy = a;
 }
 
+// Copies made before their image arrives are flagged for upload when it does (flagging them earlier
+// makes three warn on every frame until then).
+const waiting = new Map<string, THREE.Texture[]>();
 function texture(id: string, kind: 'diff' | 'nor' | 'rough', tile: number): THREE.Texture {
   const key = `${id}_${kind}`;
   let src = sources.get(key);
   if (!src) {
-    src = loader.load(`${BASE}textures/${key}.webp`);
+    waiting.set(key, []);
+    src = loader.load(`${BASE}textures/${key}.webp`, () => {
+      for (const c of waiting.get(key) ?? []) c.needsUpdate = true;
+      waiting.delete(key);
+    });
     src.wrapS = src.wrapT = THREE.RepeatWrapping;
     src.colorSpace = kind === 'diff' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     sources.set(key, src);
   }
-  const t = src.clone();
+  // a copy that shares the image (Texture.clone would flag it for upload at once)
+  const t = new THREE.Texture();
+  t.source = src.source;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = src.colorSpace;
   t.anisotropy = anisotropy;
   t.repeat.set(1 / tile, 1 / tile);
-  t.needsUpdate = true;
+  const list = waiting.get(key);
+  if (list) list.push(t);
+  else t.needsUpdate = true;
   return t;
 }
 
@@ -118,10 +131,38 @@ uniform vec3 lmWLamps;`,
   mat.customProgramCacheKey = () => 'lm4';
 }
 
+// ---- outdoor environment ----------------------------------------------------------------
+// The interior probe becomes scene.environment; unbaked outdoor surfaces (the ground beyond the lot)
+// keep the outdoor photo instead, or they pick up the colour of the room the visitor stands in.
+const outdoorMats = new Set<THREE.MeshStandardMaterial>();
+let outdoorEnv: THREE.Texture | null = null;
+let outdoorLevel = 1;
+export function setOutdoorEnv(t: THREE.Texture | null) {
+  outdoorEnv = t;
+  for (const m of outdoorMats) {
+    m.envMap = t;
+    m.needsUpdate = true;
+  }
+}
+/** Light an unbaked outdoor material with the outdoor photo rather than the room probe. */
+export function lightOutdoors(m: THREE.MeshStandardMaterial) {
+  outdoorMats.add(m);
+  m.envMap = outdoorEnv;
+  m.envMapIntensity = OUTDOOR_ENV * outdoorLevel;
+}
+/** The photo is a daytime one: dim it with the daylight. */
+export function updateOutdoorEnv(day: number) {
+  outdoorLevel = 0.02 + 0.98 * day;
+  for (const m of outdoorMats) m.envMapIntensity = OUTDOOR_ENV * outdoorLevel;
+}
+
 // ---- material factory --------------------------------------------------------------------
 const cache = new Map<string, THREE.Material>();
 /** Materials whose emissive follows the lamp level. */
 export const nightGlow: { mat: THREE.MeshStandardMaterial; k: number }[] = [];
+
+/** Ambient strength of the outdoor photo on unbaked ground, matched by eye to the baked lawn. */
+export const OUTDOOR_ENV = 1.5;
 
 export function makeMaterial(name: string, atlas: string | null, zone = ''): THREE.Material {
   const interiorUnbaked = !atlas && zone !== '' && zone !== 'exterior';
@@ -194,6 +235,8 @@ export function makeMaterial(name: string, atlas: string | null, zone = ''): THR
     m.envMapIntensity = 0.5;
   } else if (interiorUnbaked) {
     m.envMapIntensity = 0.45;
+  } else {
+    lightOutdoors(m);
   }
   cache.set(key, m);
   return m;

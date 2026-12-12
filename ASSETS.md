@@ -22,9 +22,8 @@ Resized to 1024 px WebP in `public/textures/`.
 | `marble_01` | bathroom floors | https://polyhaven.com/a/marble_01 | CC0 1.0 |
 | `long_white_tiles` | shower and bath walls, the shower niche door | https://polyhaven.com/a/long_white_tiles | CC0 1.0 |
 | `garage_floor` | garage floor | https://polyhaven.com/a/garage_floor | CC0 1.0 |
-| `white_oak_veneer` | oak cabinetry and furniture, the oak fronts on the robot enclosures | https://polyhaven.com/a/white_oak_veneer | CC0 1.0 |
-| `oak_veneer_01` | warm oak details and the roof soffits | https://polyhaven.com/a/oak_veneer_01 | CC0 1.0 |
-| `natural_walnut_veneer` | walnut furniture | https://polyhaven.com/a/natural_walnut_veneer | CC0 1.0 |
+| `white_oak_veneer` | oak cabinetry and furniture, the oak fronts on the robot enclosures, and (stained) the fences, garage door and patio furniture | https://polyhaven.com/a/white_oak_veneer | CC0 1.0 |
+| `oak_veneer_01` | warm oak details, the roof soffits, and (stained dark) the walnut furniture and the front door | https://polyhaven.com/a/oak_veneer_01 | CC0 1.0 |
 | `cotton_jersey` | sofa and upholstery | https://polyhaven.com/a/cotton_jersey | CC0 1.0 |
 | `knitted_fleece` | the throw on the sofa | https://polyhaven.com/a/knitted_fleece | CC0 1.0 |
 | `rough_linen` | linen, lampshades, headboard (normal and roughness only) | https://polyhaven.com/a/rough_linen | CC0 1.0 |
@@ -32,8 +31,7 @@ Resized to 1024 px WebP in `public/textures/`.
 | `poly_wool_herringbone` | wool rug | https://polyhaven.com/a/poly_wool_herringbone | CC0 1.0 |
 | `terry_cloth` | towels (normal and roughness only) | https://polyhaven.com/a/terry_cloth | CC0 1.0 |
 | `white_planks_clean` | exterior siding | https://polyhaven.com/a/white_planks_clean | CC0 1.0 |
-| `japanese_cedar_planks` | fences and the garage door | https://polyhaven.com/a/japanese_cedar_planks | CC0 1.0 |
-| `leafy_grass` | lawns | https://polyhaven.com/a/leafy_grass | CC0 1.0 |
+| `leafy_grass` | lawns, and the leaves of the shrubs and of the branches in vases | https://polyhaven.com/a/leafy_grass | CC0 1.0 |
 | `square_concrete_pavers` | patio | https://polyhaven.com/a/square_concrete_pavers | CC0 1.0 |
 | `concrete_floor_01` | driveway and walks | https://polyhaven.com/a/concrete_floor_01 | CC0 1.0 |
 | `clean_asphalt` | street | https://polyhaven.com/a/clean_asphalt | CC0 1.0 |

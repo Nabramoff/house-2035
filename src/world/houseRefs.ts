@@ -54,3 +54,7 @@ export function setCutaway(on: boolean) {
   cutaway = on;
   for (const o of [...houseRefs.roof, ...houseRefs.ceilings]) o.visible = !on;
 }
+
+export function isCutaway() {
+  return cutaway;
+}

@@ -3,9 +3,12 @@ import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useStore } from '../state/store';
 import { levels, SUN_STRENGTH, updateLighting } from './lighting';
-import { updateNightGlow } from './materials';
+import { updateNightGlow, updateOutdoorEnv } from './materials';
+import { isOutdoors } from './rooms';
 
 const CENTER = new THREE.Vector3(13.1, 0, 5.2);
+/** How far the exposure drops outdoors by day. */
+const OUTDOOR_STOP = 0.45;
 export const shadowState = { dirty: true, forceFrames: 0 };
 
 export function SunLight() {
@@ -18,6 +21,8 @@ export function SunLight() {
     return o;
   }, []);
   const lastTime = useRef(-1);
+  // eye adaptation: the interior exposure would wash out the garden, so outdoors (and from above) the camera stops down
+  const adapt = useRef(1);
 
   useEffect(() => {
     scene.add(target);
@@ -38,22 +43,28 @@ export function SunLight() {
     };
   }, [scene, target]);
 
-  useFrame(() => {
-    const t = useStore.getState().time;
+  useFrame((state, dt) => {
+    const st = useStore.getState();
+    const t = st.time;
     if (t !== lastTime.current) {
       lastTime.current = t;
       updateLighting(t);
       updateNightGlow();
+      updateOutdoorEnv(levels.day);
       const l = sun.current;
       l.position.copy(CENTER).addScaledVector(levels.sunDir, 60);
       l.intensity = SUN_STRENGTH * levels.sun;
       l.color.copy(levels.sunColor);
       l.visible = levels.sun > 0.001;
       shadowState.dirty = true;
-      gl.toneMappingExposure = levels.exposure;
       scene.backgroundIntensity = levels.bgIntensity;
       // environment light comes from the interior probe, captured with the baked lighting
     }
+    const cam = state.camera.position;
+    const out = st.view === 'dollhouse' || isOutdoors(cam.x, cam.z);
+    const want = out ? 1 - OUTDOOR_STOP * levels.day : 1;
+    adapt.current += (want - adapt.current) * (1 - Math.exp(-Math.min(dt, 0.1) * 2.5));
+    gl.toneMappingExposure = levels.exposure * adapt.current;
     if (shadowState.dirty || shadowState.forceFrames > 0) {
       sun.current.shadow.needsUpdate = true;
       shadowState.dirty = false;

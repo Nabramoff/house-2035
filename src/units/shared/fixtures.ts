@@ -293,6 +293,28 @@ export function dishwasher(): Dishwasher {
   return api;
 }
 
+// ---- cabinet fronts ----------------------------------------------------------------------------
+/** Stiles and rails of a Shaker front, w by h, 6 mm proud of the face it sits on (local z = 0 is that
+ * face). Same proportions as the baked cabinetry (blender/hf/furniture.py shaker_frame). */
+export function shakerFrame(w: number, h: number, mat: THREE.Material): THREE.Group {
+  const g = new THREE.Group();
+  const f = Math.min(w, h) > 0.3 ? 0.055 : 0.04;
+  if (w < 2.5 * f || h < 2.5 * f) return g;
+  const d = 0.006;
+  const strips: [number, number, number, number][] = [
+    [f, h, -w / 2 + f / 2, 0],
+    [f, h, w / 2 - f / 2, 0],
+    [w - 2 * f, f, 0, -h / 2 + f / 2],
+    [w - 2 * f, f, 0, h / 2 - f / 2],
+  ];
+  for (const [sw, sh, x, y] of strips) {
+    const m = rbox(sw, sh, d, 0.0015, mat, 1);
+    m.position.set(x, y, d / 2);
+    g.add(m);
+  }
+  return g;
+}
+
 // ---- drawer ------------------------------------------------------------------------------------
 export interface Drawer {
   root: THREE.Group;
@@ -309,9 +331,11 @@ export function drawer(w: number, h: number, depth = 0.5, travel = 0.42): Drawer
   const box = new THREE.Group();
   const front = rbox(w, h, 0.019, 0.0025, H.cab(), 2);
   front.position.set(0, h / 2, 0.0095);
+  const frame = shakerFrame(w, h, H.cab());
+  frame.position.set(0, h / 2, 0.019);
   const pull = rbox(Math.min(0.18, w * 0.35), 0.012, 0.022, 0.004, H.brass(), 2);
   pull.position.set(0, h / 2, 0.03);
-  box.add(front, pull);
+  box.add(front, frame, pull);
   const t = 0.012;
   const inner = H.oak();
   const sides: [number, number, number, number, number, number][] = [

@@ -51,6 +51,15 @@ export function roomAt(x: number, z: number): Room | null {
   return null;
 }
 
+/** Outside every room, with a margin that covers wall thickness and doorways. */
+export function isOutdoors(x: number, z: number, margin = 0.35): boolean {
+  for (const r of ROOMS) {
+    const [x0, z0, x1, z1] = r.rect;
+    if (x >= x0 - margin && x <= x1 + margin && z >= z0 - margin && z <= z1 + margin) return false;
+  }
+  return true;
+}
+
 export function roomById(id: string): Room | undefined {
   return ROOMS.find((r) => r.id === id);
 }

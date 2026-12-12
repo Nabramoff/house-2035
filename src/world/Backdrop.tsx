@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import * as THREE from 'three';
 import { useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
+import { setOutdoorEnv } from './materials';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -18,10 +19,12 @@ export function Backdrop() {
     const pm = new THREE.PMREMGenerator(gl);
     const env = pm.fromEquirectangular(tex).texture;
     scene.environment = env;
+    setOutdoorEnv(env);
     pm.dispose();
     return () => {
       scene.background = null;
       scene.environment = null;
+      setOutdoorEnv(null);
       env.dispose();
     };
   }, [tex, scene, gl]);

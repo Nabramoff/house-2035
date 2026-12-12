@@ -6,6 +6,8 @@ import bpy
 
 ROOT = None
 TABLE = {}
+# materials of light fittings that must not block their own bulbs in the bake
+SHADOW_CLEAR = ('opal', 'lampshade', 'bulb')
 _cache = {}
 _avg_cache = {}
 
@@ -73,6 +75,17 @@ def get(name):
     if e.get('glass'):
         p.inputs['Transmission Weight'].default_value = 1.0
         p.inputs['Roughness'].default_value = 0.3 if e.get('frosted') else 0.0
+    if name in SHADOW_CLEAR:
+        # Shades, globes and bulbs are joined into their fittings, so they cannot be hidden from rays the
+        # way separate shades are; they let shadow rays through instead, or they box in their own bulb.
+        lp = nt.nodes.new('ShaderNodeLightPath')
+        tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+        mix = nt.nodes.new('ShaderNodeMixShader')
+        out = next(n for n in nt.nodes if n.bl_idname == 'ShaderNodeOutputMaterial')
+        nt.links.new(lp.outputs['Is Shadow Ray'], mix.inputs['Fac'])
+        nt.links.new(p.outputs['BSDF'], mix.inputs[1])
+        nt.links.new(tr.outputs['BSDF'], mix.inputs[2])
+        nt.links.new(mix.outputs['Shader'], out.inputs['Surface'])
     m['src'] = 'house'
     _cache[name] = m
     return m

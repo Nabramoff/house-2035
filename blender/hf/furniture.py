@@ -182,10 +182,20 @@ def table(name, w, d, h, top='oak', legs='oak', top_t=0.035, leg=0.05, inset=0.0
     return U.join(p, name)
 
 
+def shaker_frame(a0, a1, y0, y1):
+    """Stiles and rails of a Shaker front as (a0, a1, y0, y1) strips; none if the front is too small."""
+    w, h = a1 - a0, y1 - y0
+    f = 0.055 if min(w, h) > 0.3 else 0.04
+    if w < 2.5 * f or h < 2.5 * f:
+        return []
+    return [(a0, a0 + f, y0, y1), (a1 - f, a1, y0, y1), (a0 + f, a1 - f, y0, y0 + f), (a0 + f, a1 - f, y1 - f, y1)]
+
+
 def case(name, w, d, h, body='walnut', fronts=None, legs_h=0.0, leg_mat='black_metal', pulls='brass', rows=(1,), cols=1,
-         top_mat=None, gap=0.003, plinth=0.0):
+         top_mat=None, gap=0.003, plinth=0.0, shaker=False):
     """Cabinet / dresser built around the origin, front facing +z, sitting on the floor.
-    rows: relative heights of drawer rows (bottom to top). cols: columns of fronts."""
+    rows: relative heights of drawer rows (bottom to top). cols: columns of fronts.
+    shaker: frame each front (a recessed centre panel), like the kitchen base cabinets."""
     fronts = fronts or body
     p = []
     y0 = legs_h + plinth
@@ -203,6 +213,9 @@ def case(name, w, d, h, body='walnut', fronts=None, legs_h=0.0, leg_mat='black_m
             fw = (w - 2 * gap) / cols
             xa = -w / 2 + gap + ci * fw
             p.append(bx(name + '_f', xa + gap / 2, yb + gap / 2, d / 2 - 0.02, xa + fw - gap / 2, yb + hh - gap / 2, d / 2, fronts, bevel=0.002, segs=1))
+            if shaker:
+                for r in shaker_frame(xa + gap / 2, xa + fw - gap / 2, yb + gap / 2, yb + hh - gap / 2):
+                    p.append(bx(name + '_sf', r[0], r[2], d / 2, r[1], r[3], d / 2 + 0.006, fronts, bevel=0.0015, segs=1))
             if pulls:
                 pw = min(0.16, fw * 0.4)
                 py = yb + hh - 0.05 if hh > 0.3 else yb + hh / 2

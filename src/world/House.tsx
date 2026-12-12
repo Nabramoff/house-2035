@@ -2,7 +2,7 @@ import { Suspense, useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { useGLTF } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
-import { makeMaterial, patchLightmapped, setAnisotropy } from './materials';
+import { lightOutdoors, makeMaterial, patchLightmapped, setAnisotropy } from './materials';
 import { registerHouse } from './houseRefs';
 import { useStore } from '../state/store';
 import { shadowState } from './SunLight';
@@ -31,10 +31,34 @@ function phMaterial(src: THREE.MeshStandardMaterial, atlas: string | null, zone:
   if (atlas) {
     patchLightmapped(m, atlas);
     m.envMapIntensity = 0.5;
+  } else if (zone === 'exterior' || zone === '') {
+    lightOutdoors(m);
   } else {
-    m.envMapIntensity = zone === 'exterior' ? 1 : 0.45;
+    m.envMapIntensity = 0.45;
   }
   phCache.set(key, m);
+  return m;
+}
+
+// Ground beyond the lot is seen from far above in the dollhouse, where a single texture scale
+// shows as a grid. Mixing in the same texture at a second, unrelated scale hides the repeat.
+const FAR_GROUND = new Set(['grass', 'asphalt', 'concrete_ext']);
+const farCache = new Map<string, THREE.Material>();
+function farGround(name: string): THREE.Material {
+  const hit = farCache.get(name);
+  if (hit) return hit;
+  const m = (makeMaterial(name, null, '') as THREE.MeshStandardMaterial).clone();
+  lightOutdoors(m);
+  m.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace(
+      '#include <map_fragment>',
+      `#ifdef USE_MAP
+        diffuseColor *= mix(texture2D(map, vMapUv), texture2D(map, vMapUv * 0.29 + vec2(0.37, 0.71)), 0.5);
+      #endif`,
+    );
+  };
+  m.customProgramCacheKey = () => 'far-ground';
+  farCache.set(name, m);
   return m;
 }
 
@@ -47,7 +71,11 @@ function prepareHouse(scene: THREE.Object3D) {
     const zone = String(ex.zone || '');
     const atlas = role === 'glass' || role === 'caps' || role === 'unbaked' ? null : String(ex.atlas || '') || null;
     const src = mesh.material as THREE.MeshStandardMaterial;
-    mesh.material = src.name.startsWith('PH_') ? phMaterial(src, atlas, zone) : makeMaterial(src.name, atlas, zone);
+    mesh.material = src.name.startsWith('PH_')
+      ? phMaterial(src, atlas, zone)
+      : role === 'unbaked' && FAR_GROUND.has(src.name)
+        ? farGround(src.name)
+        : makeMaterial(src.name, atlas, zone);
     mesh.userData.role = role;
     mesh.userData.atlas = atlas;
     mesh.userData.zone = zone;

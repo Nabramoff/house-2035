@@ -135,6 +135,21 @@ def wall_mirror(name, wall, nx, y0, y1, s0, s1, frame='brass'):
     return out
 
 
+def _shoulders(ob, top, axis):
+    """Narrow a hanging garment toward the hanger hook so it has shoulders, not the outline of a board.
+    top: the garment's top in metres; axis: the Blender axis its width runs along."""
+    me = ob.data
+    i = 0 if axis == 'x' else 1
+    c = sum(v.co[i] for v in me.vertices) / max(len(me.vertices), 1)
+    drop = 0.13
+    for v in me.vertices:
+        t = (v.co.z - (top - drop)) / drop
+        if t > 0:
+            k = 1.0 - 0.58 * min(t, 1.0) ** 1.6
+            v.co[i] = c + (v.co[i] - c) * k
+    me.update()
+
+
 def hang_clothes(name, rod_axis, a0, a1, rod_y, rod_c, garment_w=0.46, mats=('clothes_a', 'clothes_b', 'clothes_c', 'clothes_d', 'clothes_e', 'clothes_f')):
     """Garments on hangers along a rod. rod_axis 'z': rod runs along z at x = rod_c (garments span x)."""
     out = []
@@ -152,6 +167,7 @@ def hang_clothes(name, rod_axis, a0, a1, rod_y, rod_c, garment_w=0.46, mats=('cl
             g = F.soft(name + '_g', s, cy, rod_c, t / 2, ln / 2, garment_w / 2, min(0.02, t / 2 - 0.002), m, cuts=4, puff=0.0)
             hg = U.box(name + '_h', s - 0.006, rod_y - 0.07, rod_c - 0.2, s + 0.006, rod_y - 0.05, rod_c + 0.2, 'hanger',
                        zone=F.zone_at(s, rod_c), bevel=0.004, segs=1)
+        _shoulders(g, rod_y - 0.06, 'x' if rod_axis == 'z' else 'y')
         out += [g, hg]
         s += t + RNG.uniform(0.02, 0.05)
     if rod_axis == 'z':

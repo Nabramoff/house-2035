@@ -86,11 +86,11 @@
       "normalScale": 0.3
     },
     "walnut": {
-      "tex": "natural_walnut_veneer",
+      "tex": "oak_veneer_01",
       "map": true,
       "tile": 1.4,
-      "color": "#ffffff",
-      "rough": 0.7,
+      "color": "#b09fa1",
+      "rough": 0.62,
       "normalScale": 0.3
     },
     "quartz": {
@@ -232,18 +232,18 @@
       "normalScale": 0.8
     },
     "cedar": {
-      "tex": "japanese_cedar_planks",
+      "tex": "white_oak_veneer",
       "map": true,
-      "tile": 2.0,
-      "color": "#ffffff",
+      "tile": 1.6,
+      "color": "#d6bba2",
       "rough": 0.9,
-      "normalScale": 0.6
+      "normalScale": 0.5
     },
     "grass": {
       "tex": "leafy_grass",
       "map": true,
       "tile": 3.0,
-      "color": "#c9d9a6",
+      "color": "#a3c88f",
       "rough": 1.0,
       "normalScale": 0.8,
       "texRes": 512
@@ -441,8 +441,13 @@
       "rough": 0.12
     },
     "plant_leaf": {
-      "color": "#3f5e34",
-      "rough": 0.6
+      "tex": "leafy_grass",
+      "map": true,
+      "tile": 0.7,
+      "color": "#6a9a74",
+      "rough": 0.7,
+      "normalScale": 1.0,
+      "texRes": 512
     },
     "soil": {
       "color": "#3b2f25",

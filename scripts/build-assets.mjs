@@ -45,6 +45,10 @@ async function buildGlb(name) {
   mkdir(path.join(PUB, 'models'));
   for (const [file, keep] of parts) {
     const doc = cloneDocument(raw);
+    // keep only the default scene (Blender can export helper scenes)
+    const main = doc.getRoot().getDefaultScene() || doc.getRoot().listScenes()[0];
+    for (const sc of doc.getRoot().listScenes()) if (sc !== main) sc.dispose();
+    doc.getRoot().setDefaultScene(main);
     for (const node of doc.getRoot().listNodes()) {
       // top-level group nodes carry the group name; drop the ones that belong in the other file
       const top = !node.getParentNode();
@@ -63,7 +67,7 @@ async function buildGlb(name) {
     );
     const out = path.join(PUB, 'models', file + '.glb');
     await io.write(out, doc);
-    const names = doc.getRoot().listScenes()[0].listChildren().map((n) => n.getName());
+    const names = doc.getRoot().getDefaultScene().listChildren().map((n) => n.getName());
     console.log('glb', file, kb(fs.statSync(out).size), names.join(' '));
   }
   console.log('glb source', kb(fs.statSync(src).size));

@@ -61,17 +61,18 @@ function drops() {
   const fill = () => {
     seed = 7;
     ctx.clearRect(0, 0, W, H);
-    for (let i = 0; i < 900; i++) {
+    // clear water: mostly invisible, a faint body and a small highlight
+    for (let i = 0; i < 700; i++) {
       const x = rnd() * W;
       const y = Math.pow(rnd(), 0.8) * H;
-      const r = 0.6 + rnd() * rnd() * 3.2;
-      ctx.fillStyle = `rgba(235,240,240,${0.18 + rnd() * 0.22})`;
+      const r = 0.5 + rnd() * rnd() * 2.4;
+      ctx.fillStyle = `rgba(235,240,240,${0.06 + rnd() * 0.08})`;
       ctx.beginPath();
       ctx.ellipse(x, y, r, r * (1.1 + rnd() * 0.5), 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.fillStyle = 'rgba(255,255,255,0.32)';
       ctx.beginPath();
-      ctx.arc(x - r * 0.3, y - r * 0.35, r * 0.3, 0, Math.PI * 2);
+      ctx.arc(x - r * 0.3, y - r * 0.35, r * 0.22, 0, Math.PI * 2);
       ctx.fill();
     }
     // a few runs where drops have already slid down
@@ -79,9 +80,13 @@ function drops() {
       const x = rnd() * W;
       const y0 = rnd() * H * 0.7;
       const len = 30 + rnd() * 160;
-      ctx.fillStyle = 'rgba(235,240,240,0.16)';
-      ctx.fillRect(x, y0, 1.6, len);
+      ctx.fillStyle = 'rgba(235,240,240,0.08)';
+      ctx.fillRect(x, y0, 1.2, len);
     }
+    tex.needsUpdate = true;
+  };
+  const clear = () => {
+    ctx.clearRect(0, 0, W, H);
     tex.needsUpdate = true;
   };
   /** clear along the blade: world x range and world y */
@@ -93,7 +98,7 @@ function drops() {
     ctx.clearRect(u0 * W - 1, v * H - 6, (u1 - u0) * W + 2, 12);
     tex.needsUpdate = true;
   };
-  return { mesh, fill, wipe };
+  return { mesh, fill, clear, wipe };
 }
 
 function make(): UnitInstance {
@@ -212,7 +217,7 @@ function make(): UnitInstance {
     ds(0);
     sh(0);
     wiping = false;
-    water.fill();
+    water.clear(); // the unit cleared the glass after this morning's shower
     light.set(false);
     light.level = 0;
     light.update(0);

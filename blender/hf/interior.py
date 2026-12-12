@@ -50,6 +50,13 @@ def base_cab(name, x0, x1, z_wall, z_front, fronts, mat='cab_paint', axis='x', t
     add(x0, x1, toe, top_y, z_wall, z_front, 0)
     add(x0, x1, 0, toe, z_wall, z_front - sgn * 0.06, 1)
     g = 0.003
+
+    def front_panel(a0, a1, y0, y1):
+        # slab plus a 6 mm proud Shaker frame
+        add(a0, a1, y0, y1, ff0, ff1, 0)
+        for r in F.shaker_frame(a0, a1, y0, y1):
+            add(r[0], r[1], r[2], r[3], ff1, ff1 + sgn * 0.006, 0)
+
     for front in fronts:
         a, b, kind = front[:3]
         skip = front[3] if len(front) > 3 else ()   # drawers the web app draws itself
@@ -64,14 +71,14 @@ def base_cab(name, x0, x1, z_wall, z_front, fronts, mat='cab_paint', axis='x', t
         for i, hh in enumerate(hs):
             if kind == 'doors2':
                 mid = (a + b) / 2
-                add(a + g, mid - g / 2, y, y + hh - g, ff0, ff1, 0)
-                add(mid + g / 2, b - g, y, y + hh - g, ff0, ff1, 0)
+                front_panel(a + g, mid - g / 2, y, y + hh - g)
+                front_panel(mid + g / 2, b - g, y, y + hh - g)
                 for m, d in ((mid - 0.035, -1), (mid + 0.035, 1)):
                     add(m - 0.006, m + 0.006, y + hh - 0.22, y + hh - 0.06, ff1, ff1 + sgn * 0.022, 2)
             elif i in skip:
                 pass
             else:
-                add(a + g, b - g, y, y + hh - g, ff0, ff1, 0)
+                front_panel(a + g, b - g, y, y + hh - g)
                 cm = (a + b) / 2
                 if kind == 'door1':
                     add(b - 0.045, b - 0.033, y + hh - 0.22, y + hh - 0.06, ff1, ff1 + sgn * 0.022, 2)
@@ -240,7 +247,7 @@ def kitchen():
     out += range_cooker(7.125, 1.435, 7.79, 2.197)
     out += hood(7.11, 1.36, 7.67, 2.27)
     # uppers between hood and fridge
-    up = F.case('k_upper', 1.25, 0.35, 0.86, body='cab_paint', fronts='cab_paint', pulls='brass', rows=(1,), cols=2)
+    up = F.case('k_upper', 1.25, 0.35, 0.86, body='cab_paint', fronts='cab_paint', pulls='brass', rows=(1,), cols=2, shaker=True)
     F.place(up, 7.11 + 0.175, 2.9, rot_for('+x'), y=1.48)
     out.append(up)
     # fridge body (doors are drawn by the web app) and tall cabinet
@@ -546,6 +553,11 @@ def pantry():
     out.append(P.load('wicker_basket_01', 12.12, 6.6, y=0.0, height=0.3, rot=30))
     out.append(F.flush_mount('p_flush', 11.4, 7.2, r=0.15))
     lamp('point', 11.4, H - 0.12, 7.2, 25, r=0.12)
+    # coat closet off the entry: coats on a rod and a ceiling light (it shows from above in the dollhouse)
+    from .wing import hang_clothes
+    out += hang_clothes('cc', 'z', 8.62, 10.2, 1.75, 10.78, garment_w=0.5, mats=('clothes_b', 'clothes_d', 'clothes_c', 'clothes_f'))
+    out.append(F.flush_mount('cc_flush', 11.5, 9.4, r=0.12))
+    lamp('point', 11.5, H - 0.12, 9.4, 15, r=0.1)
     return out
 
 
@@ -561,7 +573,7 @@ def mudroom():
     cab['collide'] = 1
     out.append(cab)
     out.append(counter('m_counter', [(9.66, 6.83, 10.34, 9.2)], mat='quartz', y0=0.885, y1=0.915))
-    up = F.case('m_upper', 2.35, 0.35, 0.8, body='cab_paint', pulls='brass', rows=(1,), cols=4)
+    up = F.case('m_upper', 2.35, 0.35, 0.8, body='cab_paint', pulls='brass', rows=(1,), cols=4, shaker=True)
     F.place(up, 10.34 - 0.175, 8.025, rot_for('-x'), y=1.5)
     out.append(up)
     out.append(tile_panel('m_splash', [(10.332, 0.915, 6.85, 10.34, 1.5, 9.2)]))
@@ -663,8 +675,12 @@ def bike(name, x, z, frame='bike_green'):
         pts2 = [(x, R + (R - 0.03) * math.sin(2 * math.pi * i / 48), wz + (R - 0.03) * math.cos(2 * math.pi * i / 48)) for i in range(49)]
         out.append(U.tube(name + '_rim', pts2, 0.008, 'steel', zone=zone, segs=8))
         out.append(U.cyl(name + '_hub', x, R, wz, 0.025, 0.1, 'steel', zone=zone, axis='x', segs=16))
-        # spokes, flattened into a thin disc so they read at a distance
-        out.append(U.cyl(name + '_spokes', x, R, wz, R - 0.035, 0.002, 'steel', zone=zone, axis='x', segs=32))
+        # spokes laced from the two hub flanges to the rim
+        for k in range(16):
+            a = 2 * math.pi * (k + 0.5 * (k % 2)) / 16
+            side = 0.022 if k % 2 else -0.022
+            rim = (x, R + (R - 0.032) * math.sin(a), wz + (R - 0.032) * math.cos(a))
+            out.append(U.tube(name + '_spoke', [(x + side, R, wz), rim], 0.0011, 'steel', zone=zone, segs=4))
     bb = (x, 0.3, z - 0.05)
     seat = (x, 0.82, z - 0.2)
     head = (x, 0.82, z + 0.38)
