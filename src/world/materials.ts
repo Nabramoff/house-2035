@@ -30,6 +30,13 @@ const BASE = import.meta.env.BASE_URL;
 
 const loader = new THREE.TextureLoader();
 const sources = new Map<string, THREE.Texture>();
+
+/** Texture and lightmap loads in flight. `settled` goes up each time they have all arrived, so the
+ * room's light probe can be captured again with the house fully textured. */
+export const loads = { pending: 0, settled: 0 };
+function loadDone() {
+  if (--loads.pending === 0) loads.settled++;
+}
 let anisotropy = 8;
 export function setAnisotropy(a: number) {
   anisotropy = a;
@@ -43,10 +50,17 @@ function texture(id: string, kind: 'diff' | 'nor' | 'rough', tile: number): THRE
   let src = sources.get(key);
   if (!src) {
     waiting.set(key, []);
-    src = loader.load(`${BASE}textures/${key}.webp`, () => {
-      for (const c of waiting.get(key) ?? []) c.needsUpdate = true;
-      waiting.delete(key);
-    });
+    loads.pending++;
+    src = loader.load(
+      `${BASE}textures/${key}.webp`,
+      () => {
+        for (const c of waiting.get(key) ?? []) c.needsUpdate = true;
+        waiting.delete(key);
+        loadDone();
+      },
+      undefined,
+      loadDone,
+    );
     src.wrapS = src.wrapT = THREE.RepeatWrapping;
     src.colorSpace = kind === 'diff' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     sources.set(key, src);
@@ -73,7 +87,8 @@ export function lightmap(atlas: string, pass: PassName): THREE.Texture {
   const key = `${atlas}_${pass}`;
   let t = lmCache.get(key);
   if (!t) {
-    t = loader.load(`${BASE}lightmaps/lm_${key}.webp`);
+    loads.pending++;
+    t = loader.load(`${BASE}lightmaps/lm_${key}.webp`, loadDone, undefined, loadDone);
     t.flipY = false;
     t.channel = 1;
     t.colorSpace = THREE.SRGBColorSpace;

@@ -137,6 +137,6 @@ Screenshots from several viewpoints per room at every stage, taken in the browse
 - [x] Toilet arm (hall bath and primary bath)
 - [x] Remaining units: house panel and bedside privacy panel, parcel locker, robot vacuum, tidy unit, sink arm, fridge sensor bar, pantry shelf scales, bin unit (with the garage and mudroom doors), laundry unit, EV charger arm, dock wall, shower niche unit, and room cards for the dining room, office and mudroom bench. Every cycle runs dormant to working to dormant with no arm reach misses (checked offline by stepping each cycle).
 - [x] Overviews, tour, day mode, deep links
-- [ ] Polish and final deploy (see the README for what is live)
+- [x] Polish and final deploy (see the README for what is live)
 
 Not built: the speculative prep arm. Sound is minimal (a synthesized motor whir near working units and a click as enclosures open and close), off by default.
