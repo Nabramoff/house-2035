@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+*.blend1
+*.blend
+__pycache__/
+blender/__pycache__/
+blender/cache/
+.cache/
+assets-src/
+shots/
+*.log
+.env
+.env.*

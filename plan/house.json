@@ -1,0 +1,890 @@
+{
+ "comment": "Single source of truth for the floor plan. Meters. Three.js axes: x east, y up, z south (street at +z). Walls are centerlines. Read by blender/build_house.py and by the web app.",
+ "ceiling": 2.75,
+ "rooms": [
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "rect": [
+    7.0,
+    0.0,
+    12.4,
+    6.0
+   ],
+   "zone": "great",
+   "floor": "oak"
+  },
+  {
+   "id": "dining",
+   "name": "Dining",
+   "rect": [
+    12.4,
+    0.0,
+    16.0,
+    6.0
+   ],
+   "zone": "great",
+   "floor": "oak"
+  },
+  {
+   "id": "living",
+   "name": "Living room",
+   "rect": [
+    16.0,
+    0.0,
+    21.2,
+    6.0
+   ],
+   "zone": "great",
+   "floor": "oak"
+  },
+  {
+   "id": "entry",
+   "name": "Entry",
+   "rect": [
+    12.4,
+    6.0,
+    16.0,
+    10.4
+   ],
+   "zone": "great",
+   "floor": "oak"
+  },
+  {
+   "id": "hallway",
+   "name": "Hallway",
+   "rect": [
+    16.0,
+    6.0,
+    22.6,
+    7.2
+   ],
+   "zone": "wing",
+   "floor": "oak"
+  },
+  {
+   "id": "mudroom",
+   "name": "Laundry and mudroom",
+   "rect": [
+    7.0,
+    6.0,
+    10.4,
+    10.4
+   ],
+   "zone": "service",
+   "floor": "terracotta"
+  },
+  {
+   "id": "pantry",
+   "name": "Pantry",
+   "rect": [
+    10.4,
+    6.0,
+    12.4,
+    8.4
+   ],
+   "zone": "service",
+   "floor": "oak"
+  },
+  {
+   "id": "coatcloset",
+   "name": "Coat closet",
+   "rect": [
+    10.4,
+    8.4,
+    12.4,
+    10.4
+   ],
+   "zone": "service",
+   "floor": "oak",
+   "hidden": true
+  },
+  {
+   "id": "hallbath",
+   "name": "Hall bath",
+   "rect": [
+    16.0,
+    7.2,
+    18.6,
+    10.4
+   ],
+   "zone": "wing",
+   "floor": "stone"
+  },
+  {
+   "id": "office",
+   "name": "Office",
+   "rect": [
+    18.6,
+    7.2,
+    22.6,
+    10.4
+   ],
+   "zone": "wing",
+   "floor": "oak",
+   "wall": "plaster_sage"
+  },
+  {
+   "id": "primary",
+   "name": "Primary bedroom",
+   "rect": [
+    21.2,
+    0.0,
+    26.2,
+    6.0
+   ],
+   "zone": "wing",
+   "floor": "oak",
+   "wall": "plaster_blue"
+  },
+  {
+   "id": "closet",
+   "name": "Primary closet",
+   "rect": [
+    22.6,
+    6.0,
+    26.2,
+    7.6
+   ],
+   "zone": "wing",
+   "floor": "oak"
+  },
+  {
+   "id": "primarybath",
+   "name": "Primary bath",
+   "rect": [
+    22.6,
+    7.6,
+    26.2,
+    10.4
+   ],
+   "zone": "wing",
+   "floor": "stone"
+  },
+  {
+   "id": "garage",
+   "name": "Garage",
+   "rect": [
+    0.0,
+    3.0,
+    7.0,
+    10.4
+   ],
+   "zone": "service",
+   "floor": "concrete"
+  }
+ ],
+ "outline": [
+  [
+   0.0,
+   3.0
+  ],
+  [
+   7.0,
+   3.0
+  ],
+  [
+   7.0,
+   0.0
+  ],
+  [
+   26.2,
+   0.0
+  ],
+  [
+   26.2,
+   10.4
+  ],
+  [
+   0.0,
+   10.4
+  ]
+ ],
+ "walls": [
+  {
+   "id": "E_N",
+   "a": [
+    7.0,
+    0.0
+   ],
+   "b": [
+    26.2,
+    0.0
+   ],
+   "t": 0.25,
+   "ext": true
+  },
+  {
+   "id": "E_E",
+   "a": [
+    26.2,
+    0.0
+   ],
+   "b": [
+    26.2,
+    10.4
+   ],
+   "t": 0.25,
+   "ext": true
+  },
+  {
+   "id": "E_S",
+   "a": [
+    0.0,
+    10.4
+   ],
+   "b": [
+    26.2,
+    10.4
+   ],
+   "t": 0.25,
+   "ext": true
+  },
+  {
+   "id": "E_W",
+   "a": [
+    0.0,
+    3.0
+   ],
+   "b": [
+    0.0,
+    10.4
+   ],
+   "t": 0.25,
+   "ext": true
+  },
+  {
+   "id": "E_GN",
+   "a": [
+    0.0,
+    3.0
+   ],
+   "b": [
+    7.0,
+    3.0
+   ],
+   "t": 0.25,
+   "ext": true
+  },
+  {
+   "id": "E_KW",
+   "a": [
+    7.0,
+    0.0
+   ],
+   "b": [
+    7.0,
+    3.0
+   ],
+   "t": 0.25,
+   "ext": true
+  },
+  {
+   "id": "I_GH",
+   "a": [
+    7.0,
+    3.0
+   ],
+   "b": [
+    7.0,
+    10.4
+   ],
+   "t": 0.2
+  },
+  {
+   "id": "I_KS",
+   "a": [
+    7.0,
+    6.0
+   ],
+   "b": [
+    12.4,
+    6.0
+   ],
+   "t": 0.12
+  },
+  {
+   "id": "I_MD",
+   "a": [
+    10.4,
+    6.0
+   ],
+   "b": [
+    10.4,
+    10.4
+   ],
+   "t": 0.12
+  },
+  {
+   "id": "I_PC",
+   "a": [
+    10.4,
+    8.4
+   ],
+   "b": [
+    12.4,
+    8.4
+   ],
+   "t": 0.12
+  },
+  {
+   "id": "I_EW",
+   "a": [
+    12.4,
+    6.0
+   ],
+   "b": [
+    12.4,
+    10.4
+   ],
+   "t": 0.12
+  },
+  {
+   "id": "I_EE",
+   "a": [
+    16.0,
+    7.2
+   ],
+   "b": [
+    16.0,
+    10.4
+   ],
+   "t": 0.12
+  },
+  {
+   "id": "I_LS",
+   "a": [
+    17.0,
+    6.0
+   ],
+   "b": [
+    26.2,
+    6.0
+   ],
+   "t": 0.12
+  },
+  {
+   "id": "I_HS",
+   "a": [
+    16.0,
+    7.2
+   ],
+   "b": [
+    22.6,
+    7.2
+   ],
+   "t": 0.12
+  },
+  {
+   "id": "I_BO",
+   "a": [
+    18.6,
+    7.2
+   ],
+   "b": [
+    18.6,
+    10.4
+   ],
+   "t": 0.12
+  },
+  {
+   "id": "I_LB",
+   "a": [
+    21.2,
+    0.0
+   ],
+   "b": [
+    21.2,
+    6.0
+   ],
+   "t": 0.12
+  },
+  {
+   "id": "I_CW",
+   "a": [
+    22.6,
+    6.0
+   ],
+   "b": [
+    22.6,
+    10.4
+   ],
+   "t": 0.12
+  },
+  {
+   "id": "I_CB",
+   "a": [
+    22.6,
+    7.6
+   ],
+   "b": [
+    26.2,
+    7.6
+   ],
+   "t": 0.12
+  }
+ ],
+ "openings": [
+  {
+   "id": "kitchen_ribbon",
+   "wall": "E_N",
+   "type": "window",
+   "from": 7.9,
+   "to": 11.3,
+   "sill": 1.4,
+   "head": 2.3,
+   "panes": 3
+  },
+  {
+   "id": "dining_window",
+   "wall": "E_N",
+   "type": "window",
+   "from": 12.9,
+   "to": 15.5,
+   "sill": 0.45,
+   "head": 2.4,
+   "panes": 2
+  },
+  {
+   "id": "living_slider",
+   "wall": "E_N",
+   "type": "slider",
+   "from": 16.7,
+   "to": 20.5,
+   "sill": 0.0,
+   "head": 2.4,
+   "panes": 2
+  },
+  {
+   "id": "bedroom_window",
+   "wall": "E_N",
+   "type": "window",
+   "from": 22.4,
+   "to": 25.0,
+   "sill": 0.55,
+   "head": 2.4,
+   "panes": 2
+  },
+  {
+   "id": "bedroom_east",
+   "wall": "E_E",
+   "type": "window",
+   "from": 0.7,
+   "to": 1.8,
+   "sill": 0.9,
+   "head": 2.2,
+   "panes": 1
+  },
+  {
+   "id": "shower_niche",
+   "wall": "E_E",
+   "type": "niche",
+   "from": 8.4,
+   "to": 9.1,
+   "sill": 0.75,
+   "head": 1.25,
+   "depth": 0.15
+  },
+  {
+   "id": "garage_door",
+   "wall": "E_S",
+   "type": "garage",
+   "from": 0.9,
+   "to": 6.1,
+   "sill": 0.0,
+   "head": 2.15
+  },
+  {
+   "id": "mudroom_window",
+   "wall": "E_S",
+   "type": "window",
+   "from": 7.7,
+   "to": 9.1,
+   "sill": 1.05,
+   "head": 2.1,
+   "panes": 1
+  },
+  {
+   "id": "parcel_outside",
+   "wall": "E_S",
+   "type": "hatch",
+   "from": 12.72,
+   "to": 13.28,
+   "sill": 0.1,
+   "head": 0.4
+  },
+  {
+   "id": "front_door",
+   "wall": "E_S",
+   "type": "frontdoor",
+   "from": 13.6,
+   "to": 14.6,
+   "sill": 0.0,
+   "head": 2.4
+  },
+  {
+   "id": "front_sidelight",
+   "wall": "E_S",
+   "type": "window",
+   "from": 14.75,
+   "to": 15.15,
+   "sill": 0.05,
+   "head": 2.4,
+   "panes": 1
+  },
+  {
+   "id": "hallbath_window",
+   "wall": "E_S",
+   "type": "window",
+   "from": 16.5,
+   "to": 17.7,
+   "sill": 1.55,
+   "head": 2.15,
+   "panes": 1,
+   "frosted": true
+  },
+  {
+   "id": "office_window",
+   "wall": "E_S",
+   "type": "window",
+   "from": 19.6,
+   "to": 21.8,
+   "sill": 0.7,
+   "head": 2.3,
+   "panes": 2
+  },
+  {
+   "id": "pbath_window",
+   "wall": "E_S",
+   "type": "window",
+   "from": 23.3,
+   "to": 24.5,
+   "sill": 1.6,
+   "head": 2.15,
+   "panes": 1,
+   "frosted": true
+  },
+  {
+   "id": "garage_side_window",
+   "wall": "E_W",
+   "type": "window",
+   "from": 7.0,
+   "to": 8.2,
+   "sill": 1.15,
+   "head": 2.0,
+   "panes": 1
+  },
+  {
+   "id": "mud_garage_door",
+   "wall": "I_GH",
+   "type": "door",
+   "from": 8.9,
+   "to": 9.8,
+   "head": 2.05,
+   "hinge": "to",
+   "swing": "+",
+   "slab": "dynamic"
+  },
+  {
+   "id": "kitchen_mud",
+   "wall": "I_KS",
+   "type": "opening",
+   "from": 7.95,
+   "to": 8.85,
+   "head": 2.1
+  },
+  {
+   "id": "kitchen_pantry",
+   "wall": "I_KS",
+   "type": "opening",
+   "from": 11.0,
+   "to": 11.8,
+   "head": 2.1
+  },
+  {
+   "id": "coat_closet",
+   "wall": "I_EW",
+   "type": "closet",
+   "from": 8.85,
+   "to": 9.95,
+   "head": 2.1
+  },
+  {
+   "id": "hallbath_door",
+   "wall": "I_HS",
+   "type": "door",
+   "from": 16.55,
+   "to": 17.35,
+   "head": 2.1,
+   "hinge": "from",
+   "swing": "+",
+   "open": 92
+  },
+  {
+   "id": "office_door",
+   "wall": "I_HS",
+   "type": "door",
+   "from": 19.1,
+   "to": 20.0,
+   "head": 2.1,
+   "hinge": "from",
+   "swing": "+",
+   "open": 92
+  },
+  {
+   "id": "bedroom_door",
+   "wall": "I_LS",
+   "type": "door",
+   "from": 21.55,
+   "to": 22.45,
+   "head": 2.1,
+   "hinge": "from",
+   "swing": "-",
+   "open": 100
+  },
+  {
+   "id": "closet_from_bedroom",
+   "wall": "I_LS",
+   "type": "opening",
+   "from": 23.4,
+   "to": 24.2,
+   "head": 2.1
+  },
+  {
+   "id": "bath_from_closet",
+   "wall": "I_CB",
+   "type": "door",
+   "from": 23.4,
+   "to": 24.2,
+   "head": 2.1,
+   "hinge": "from",
+   "swing": "+",
+   "open": 92
+  }
+ ],
+ "anchors": {
+  "kitchen.counterTop": 0.914,
+  "kitchen.northRun": {
+   "wallFace": 0.125,
+   "front": 0.735,
+   "x0": 7.125,
+   "x1": 11.785
+  },
+  "kitchen.binBay": {
+   "x0": 7.735,
+   "x1": 8.335,
+   "z0": 0.125,
+   "z1": 0.735
+  },
+  "kitchen.trash": {
+   "x0": 8.335,
+   "x1": 8.785,
+   "z0": 0.125,
+   "z1": 0.735
+  },
+  "kitchen.sink": {
+   "x0": 8.785,
+   "x1": 9.685,
+   "cx": 9.235,
+   "cz": 0.43,
+   "w": 0.76,
+   "d": 0.43,
+   "depth": 0.22,
+   "faucet": [
+    9.235,
+    0.19
+   ]
+  },
+  "kitchen.dishwasher": {
+   "x0": 9.685,
+   "x1": 10.285,
+   "z0": 0.125,
+   "z1": 0.735,
+   "h": 0.86
+  },
+  "kitchen.sinkArm": {
+   "x0": 9.7,
+   "x1": 10.27,
+   "z0": 0.125,
+   "z1": 0.52,
+   "h": 0.46
+  },
+  "kitchen.range": {
+   "x0": 7.125,
+   "x1": 7.8,
+   "z0": 1.435,
+   "z1": 2.197
+  },
+  "kitchen.fridge": {
+   "x0": 7.125,
+   "x1": 7.8,
+   "z0": 3.55,
+   "z1": 4.46,
+   "h": 1.78,
+   "freezerTop": 0.62
+  },
+  "kitchen.island": {
+   "x0": 8.9,
+   "x1": 11.3,
+   "z0": 1.95,
+   "z1": 2.95
+  },
+  "pantry.shelves": {
+   "depth": 0.4,
+   "heights": [
+    0.45,
+    0.85,
+    1.25,
+    1.65,
+    2.05
+   ]
+  },
+  "living.sofa": {
+   "cx": 17.32,
+   "cz": 3.05,
+   "len": 2.3,
+   "depth": 0.95
+  },
+  "living.tidy": {
+   "cx": 17.27,
+   "cz": 1.42,
+   "w": 0.56,
+   "d": 0.56,
+   "h": 0.62
+  },
+  "living.coffeeTable": {
+   "cx": 18.75,
+   "cz": 3.05,
+   "w": 0.62,
+   "l": 1.25,
+   "h": 0.38
+  },
+  "living.console": {
+   "cx": 20.86,
+   "cz": 3.05
+  },
+  "dining.table": {
+   "cx": 14.2,
+   "cz": 2.7,
+   "w": 0.95,
+   "l": 2.1,
+   "h": 0.75
+  },
+  "entry.bench": {
+   "x0": 12.48,
+   "x1": 13.52,
+   "z0": 9.82,
+   "z1": 10.275,
+   "h": 0.46
+  },
+  "entry.panel": {
+   "x": 15.94,
+   "z": 9.55,
+   "y": 1.45
+  },
+  "mudroom.laundryUnit": {
+   "x0": 9.69,
+   "x1": 10.34,
+   "z0": 6.12,
+   "z1": 6.8
+  },
+  "mudroom.washer": {
+   "x0": 9.69,
+   "x1": 10.34,
+   "z0": 6.85,
+   "z1": 7.53
+  },
+  "mudroom.dryer": {
+   "x0": 9.69,
+   "x1": 10.34,
+   "z0": 7.55,
+   "z1": 8.23
+  },
+  "mudroom.counter": {
+   "x0": 9.69,
+   "x1": 10.34,
+   "z0": 6.85,
+   "z1": 9.2
+  },
+  "garage.car": {
+   "cx": 5.55,
+   "front": 4.0,
+   "len": 4.75,
+   "w": 1.92,
+   "port": [
+    6.5,
+    0.86,
+    4.78
+   ]
+  },
+  "garage.charger": {
+   "x": 6.775,
+   "z": 4.75,
+   "y": 1.05
+  },
+  "garage.bins": [
+   [
+    0.75,
+    9.55
+   ],
+   [
+    1.45,
+    9.55
+   ]
+  ],
+  "garage.curb": [
+   1.6,
+   18.4
+  ],
+  "hallbath.toilet": {
+   "x": 18.05,
+   "z": 10.275,
+   "facing": "-z"
+  },
+  "primarybath.toilet": {
+   "x": 25.55,
+   "z": 10.275,
+   "facing": "-z"
+  },
+  "primarybath.shower": {
+   "x0": 24.9,
+   "x1": 26.075,
+   "z0": 7.66,
+   "z1": 9.2
+  },
+  "primary.bed": {
+   "x0": 23.92,
+   "x1": 26.075,
+   "z0": 2.45,
+   "z1": 4.55,
+   "top": 0.62
+  },
+  "primary.nightstand": {
+   "x0": 25.62,
+   "x1": 26.075,
+   "z0": 4.65,
+   "z1": 5.15,
+   "h": 0.58
+  },
+  "closet.hamper": [
+   25.75,
+   6.45
+  ],
+  "living.tidyCab": [
+   17.0,
+   1.17,
+   17.55,
+   1.67
+  ],
+  "garage.dockWall": [
+   0.95,
+   3.125,
+   2.8,
+   3.6
+  ],
+  "entry.vacuum": [
+   15.72,
+   8.2
+  ]
+ }
+}

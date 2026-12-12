@@ -1,0 +1,576 @@
+{
+  "comment": "Shared material table. Blender uses color (times the texture's average when map is true) for the bake; the web app builds MeshStandard/Physical materials from the same entries. Colors are sRGB hex. tile = meters per texture repeat (UVs are in meters). rough multiplies the roughness map when a texture is present.",
+  "materials": {
+    "plaster": {
+      "tex": "white_plaster_02",
+      "map": false,
+      "tile": 2.5,
+      "color": "#efebe4",
+      "rough": 0.92,
+      "normalScale": 0.25
+    },
+    "ceiling": {
+      "tex": "white_plaster_02",
+      "map": false,
+      "tile": 3.0,
+      "color": "#f3f1ec",
+      "rough": 0.95,
+      "normalScale": 0.15
+    },
+    "wallcap": {
+      "color": "#cfcbc4",
+      "rough": 0.9
+    },
+    "trim": {
+      "color": "#ece9e2",
+      "rough": 0.5
+    },
+    "paint_door": {
+      "color": "#e9e6df",
+      "rough": 0.45
+    },
+    "oak_floor": {
+      "tex": "laminate_floor_02",
+      "map": true,
+      "tile": 2.2,
+      "color": "#fff8f0",
+      "rough": 0.9,
+      "normalScale": 0.5
+    },
+    "terracotta": {
+      "tex": "patio_tiles",
+      "map": true,
+      "tile": 1.4,
+      "color": "#ffffff",
+      "rough": 1.0,
+      "normalScale": 0.7
+    },
+    "stone_floor": {
+      "tex": "marble_01",
+      "map": true,
+      "tile": 1.6,
+      "color": "#ffffff",
+      "rough": 0.6,
+      "normalScale": 0.5
+    },
+    "tile_white": {
+      "tex": "long_white_tiles",
+      "map": true,
+      "tile": 0.8,
+      "color": "#ffffff",
+      "rough": 0.45,
+      "normalScale": 0.8
+    },
+    "concrete": {
+      "tex": "garage_floor",
+      "map": true,
+      "tile": 3.5,
+      "color": "#e8e6e2",
+      "rough": 0.9,
+      "normalScale": 0.5
+    },
+    "oak": {
+      "tex": "white_oak_veneer",
+      "map": true,
+      "tile": 1.4,
+      "color": "#ffffff",
+      "rough": 0.75,
+      "normalScale": 0.3
+    },
+    "oak_warm": {
+      "tex": "oak_veneer_01",
+      "map": true,
+      "tile": 1.4,
+      "color": "#ffffff",
+      "rough": 0.7,
+      "normalScale": 0.3
+    },
+    "walnut": {
+      "tex": "natural_walnut_veneer",
+      "map": true,
+      "tile": 1.4,
+      "color": "#ffffff",
+      "rough": 0.7,
+      "normalScale": 0.3
+    },
+    "quartz": {
+      "color": "#ece9e3",
+      "rough": 0.28
+    },
+    "steel": {
+      "color": "#c8c8c6",
+      "rough": 0.3,
+      "metal": 1.0,
+      "brushed": true
+    },
+    "chrome": {
+      "color": "#e8e8e8",
+      "rough": 0.1,
+      "metal": 1.0
+    },
+    "nickel": {
+      "color": "#cfcac0",
+      "rough": 0.25,
+      "metal": 1.0
+    },
+    "black_metal": {
+      "color": "#1d1d1d",
+      "rough": 0.45,
+      "metal": 0.6
+    },
+    "frame": {
+      "color": "#2b2825",
+      "rough": 0.45,
+      "metal": 0.5
+    },
+    "glass": {
+      "color": "#ffffff",
+      "glass": true
+    },
+    "glass_frosted": {
+      "color": "#f4f4f2",
+      "glass": true,
+      "frosted": true
+    },
+    "mirror": {
+      "color": "#ffffff",
+      "rough": 0.03,
+      "metal": 1.0,
+      "mirror": true
+    },
+    "porcelain": {
+      "color": "#f3f2ef",
+      "rough": 0.12
+    },
+    "water": {
+      "color": "#b9c8c9",
+      "rough": 0.04,
+      "water": true
+    },
+    "fabric_sofa": {
+      "tex": "cotton_jersey",
+      "map": true,
+      "tile": 0.5,
+      "color": "#f2ece4",
+      "rough": 1.0,
+      "normalScale": 0.6,
+      "sheen": 0.6,
+      "texRes": 512
+    },
+    "fabric_linen": {
+      "tex": "rough_linen",
+      "map": false,
+      "tile": 0.45,
+      "color": "#efebe3",
+      "rough": 1.0,
+      "normalScale": 0.6,
+      "sheen": 0.5,
+      "texRes": 512
+    },
+    "fabric_throw": {
+      "tex": "knitted_fleece",
+      "map": true,
+      "tile": 0.35,
+      "color": "#ffffff",
+      "rough": 1.0,
+      "normalScale": 0.8,
+      "sheen": 0.6,
+      "texRes": 512
+    },
+    "fabric_head": {
+      "tex": "rough_linen",
+      "map": false,
+      "tile": 0.45,
+      "color": "#a49a8b",
+      "rough": 1.0,
+      "normalScale": 0.7,
+      "sheen": 0.5,
+      "texRes": 512
+    },
+    "fabric_dark": {
+      "tex": "cotton_jersey",
+      "map": false,
+      "tile": 0.5,
+      "color": "#3a3c3d",
+      "rough": 1.0,
+      "normalScale": 0.6,
+      "texRes": 512
+    },
+    "rug_jute": {
+      "tex": "hessian_230",
+      "map": true,
+      "tile": 0.45,
+      "color": "#f3ead9",
+      "rough": 1.0,
+      "normalScale": 0.9,
+      "texRes": 512
+    },
+    "rug_wool": {
+      "tex": "poly_wool_herringbone",
+      "map": true,
+      "tile": 0.6,
+      "color": "#f2efe9",
+      "rough": 1.0,
+      "normalScale": 0.8,
+      "texRes": 512
+    },
+    "towel": {
+      "tex": "terry_cloth",
+      "map": false,
+      "tile": 0.25,
+      "color": "#e9e4da",
+      "rough": 1.0,
+      "normalScale": 1.0,
+      "texRes": 512
+    },
+    "siding": {
+      "tex": "white_planks_clean",
+      "map": true,
+      "tile": 2.4,
+      "color": "#f2f0eb",
+      "rough": 0.85,
+      "normalScale": 0.8
+    },
+    "cedar": {
+      "tex": "japanese_cedar_planks",
+      "map": true,
+      "tile": 2.0,
+      "color": "#ffffff",
+      "rough": 0.9,
+      "normalScale": 0.6
+    },
+    "grass": {
+      "tex": "leafy_grass",
+      "map": true,
+      "tile": 3.0,
+      "color": "#c9d9a6",
+      "rough": 1.0,
+      "normalScale": 0.8,
+      "texRes": 512
+    },
+    "pavers": {
+      "tex": "square_concrete_pavers",
+      "map": true,
+      "tile": 2.4,
+      "color": "#ffffff",
+      "rough": 0.9,
+      "normalScale": 0.7,
+      "texRes": 512
+    },
+    "concrete_ext": {
+      "tex": "concrete_floor_01",
+      "map": true,
+      "tile": 3.0,
+      "color": "#ffffff",
+      "rough": 0.9,
+      "normalScale": 0.6,
+      "texRes": 512
+    },
+    "asphalt": {
+      "tex": "clean_asphalt",
+      "map": true,
+      "tile": 4.0,
+      "color": "#ffffff",
+      "rough": 0.95,
+      "normalScale": 0.6,
+      "texRes": 512
+    },
+    "fascia": {
+      "color": "#2e2d2b",
+      "rough": 0.6
+    },
+    "soffit": {
+      "tex": "oak_veneer_01",
+      "map": true,
+      "tile": 1.6,
+      "color": "#ffffff",
+      "rough": 0.7
+    },
+    "roof": {
+      "color": "#55534f",
+      "rough": 0.9
+    },
+    "rubber": {
+      "color": "#161616",
+      "rough": 0.85
+    },
+    "car_paint": {
+      "color": "#6e7b78",
+      "rough": 0.22,
+      "metal": 0.45,
+      "clearcoat": 1.0
+    },
+    "car_glass": {
+      "color": "#0c0f11",
+      "rough": 0.04
+    },
+    "car_trim": {
+      "color": "#121314",
+      "rough": 0.35,
+      "metal": 0.3
+    },
+    "appliance_white": {
+      "color": "#eae9e5",
+      "rough": 0.3
+    },
+    "black_glass": {
+      "color": "#0b0b0c",
+      "rough": 0.06
+    },
+    "brass": {
+      "color": "#b48f60",
+      "rough": 0.32,
+      "metal": 1.0
+    },
+    "lampshade": {
+      "tex": "rough_linen",
+      "map": false,
+      "tile": 0.3,
+      "color": "#f4ede0",
+      "rough": 1.0,
+      "normalScale": 0.4,
+      "glowNight": 0.9,
+      "texRes": 512
+    },
+    "bulb": {
+      "color": "#fff3dc",
+      "emissiveNight": 4.0
+    },
+    "downlight": {
+      "color": "#f6f4f0",
+      "emissiveNight": 2.5
+    },
+    "books_a": {
+      "color": "#8a4535",
+      "rough": 0.7
+    },
+    "books_b": {
+      "color": "#34495a",
+      "rough": 0.7
+    },
+    "books_c": {
+      "color": "#c8b88f",
+      "rough": 0.7
+    },
+    "books_d": {
+      "color": "#46603f",
+      "rough": 0.7
+    },
+    "books_e": {
+      "color": "#e6dfd0",
+      "rough": 0.7
+    },
+    "ceramic_matte": {
+      "color": "#dcd6cb",
+      "rough": 0.7
+    },
+    "ceramic_dark": {
+      "color": "#4b4741",
+      "rough": 0.6
+    },
+    "leather": {
+      "color": "#7a4b2d",
+      "rough": 0.55
+    },
+    "plastic_dark": {
+      "color": "#2c2c2c",
+      "rough": 0.5
+    },
+    "plastic_white": {
+      "color": "#e8e7e3",
+      "rough": 0.4
+    },
+    "clothes_a": {
+      "tex": "cotton_jersey",
+      "map": false,
+      "tile": 0.4,
+      "color": "#5a6b78",
+      "rough": 1.0,
+      "normalScale": 0.6,
+      "texRes": 512
+    },
+    "clothes_b": {
+      "tex": "cotton_jersey",
+      "map": false,
+      "tile": 0.4,
+      "color": "#d8d2c6",
+      "rough": 1.0,
+      "normalScale": 0.6,
+      "texRes": 512
+    },
+    "clothes_c": {
+      "tex": "cotton_jersey",
+      "map": false,
+      "tile": 0.4,
+      "color": "#8c6a4e",
+      "rough": 1.0,
+      "normalScale": 0.6,
+      "texRes": 512
+    },
+    "clothes_d": {
+      "tex": "cotton_jersey",
+      "map": false,
+      "tile": 0.4,
+      "color": "#2f3133",
+      "rough": 1.0,
+      "normalScale": 0.6,
+      "texRes": 512
+    },
+    "food_a": {
+      "color": "#c4793a",
+      "rough": 0.6
+    },
+    "food_b": {
+      "color": "#e3d6b8",
+      "rough": 0.7
+    },
+    "food_c": {
+      "color": "#5c7a3a",
+      "rough": 0.6
+    },
+    "canister": {
+      "color": "#e9e5dd",
+      "rough": 0.35
+    },
+    "cork": {
+      "color": "#a98a62",
+      "rough": 0.9
+    },
+    "screen": {
+      "color": "#0d0e10",
+      "rough": 0.12
+    },
+    "plant_leaf": {
+      "color": "#3f5e34",
+      "rough": 0.6
+    },
+    "soil": {
+      "color": "#3b2f25",
+      "rough": 1.0
+    },
+    "bake_block": {
+      "color": "#bdbab3",
+      "rough": 0.8
+    },
+    "art_1": {
+      "img": "art/art_1.webp",
+      "color": "#ddc3b2",
+      "rough": 0.85
+    },
+    "art_2": {
+      "img": "art/art_2.webp",
+      "color": "#acb5ab",
+      "rough": 0.85
+    },
+    "art_3": {
+      "img": "art/art_3.webp",
+      "color": "#dfbaa1",
+      "rough": 0.85
+    },
+    "art_4": {
+      "img": "art/art_4.webp",
+      "color": "#aa9e9c",
+      "rough": 0.85
+    },
+    "art_5": {
+      "img": "art/art_5.webp",
+      "color": "#e8e1d7",
+      "rough": 0.85
+    },
+    "art_6": {
+      "img": "art/art_6.webp",
+      "color": "#d1cfbb",
+      "rough": 0.85
+    },
+    "art_7": {
+      "img": "art/art_7.webp",
+      "color": "#bfc0b3",
+      "rough": 0.85
+    },
+    "art_8": {
+      "img": "art/art_8.webp",
+      "color": "#dbd5cb",
+      "rough": 0.85
+    },
+    "opal": {
+      "color": "#f6f3ee",
+      "rough": 0.35,
+      "emissiveNight": 3.0
+    },
+    "paper": {
+      "color": "#f1eee6",
+      "rough": 0.9
+    },
+    "cab_paint": {
+      "color": "#e6e0d6",
+      "rough": 0.5
+    },
+    "plaster_blue": {
+      "tex": "white_plaster_02",
+      "map": false,
+      "tile": 2.5,
+      "color": "#c6cfd3",
+      "rough": 0.92,
+      "normalScale": 0.25
+    },
+    "plaster_sage": {
+      "tex": "white_plaster_02",
+      "map": false,
+      "tile": 2.5,
+      "color": "#d3d5c6",
+      "rough": 0.92,
+      "normalScale": 0.25
+    },
+    "terracotta_pot": {
+      "color": "#b47452",
+      "rough": 0.8
+    },
+    "bike_green": {
+      "color": "#3d5a4a",
+      "rough": 0.35,
+      "metal": 0.3
+    },
+    "tv_art": {
+      "img": "art/art_7.webp",
+      "color": "#bfc0b3",
+      "rough": 0.3
+    },
+    "clothes_e": {
+      "tex": "cotton_jersey",
+      "map": false,
+      "tile": 0.4,
+      "color": "#b8c2c4",
+      "rough": 1.0,
+      "normalScale": 0.6,
+      "texRes": 512
+    },
+    "clothes_f": {
+      "tex": "rough_linen",
+      "map": false,
+      "tile": 0.4,
+      "color": "#e9e2d4",
+      "rough": 1.0,
+      "normalScale": 0.6,
+      "texRes": 512
+    },
+    "hanger": {
+      "tex": "oak_veneer_01",
+      "map": true,
+      "tile": 0.5,
+      "color": "#ffffff",
+      "rough": 0.6
+    },
+    "tile_floor_bath": {
+      "tex": "marble_01",
+      "map": true,
+      "tile": 1.6,
+      "color": "#ffffff",
+      "rough": 0.5,
+      "normalScale": 0.4
+    },
+    "glass_jar": {
+      "color": "#cfd3cb",
+      "rough": 0.12
+    }
+  }
+}
