@@ -1,5 +1,5 @@
 // Everything drawn over the 3D view once the visitor has entered.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useStore, fmtTime } from '../state/store';
 import { closeDollhouse, openDollhouse } from '../nav/actions';
 import { endTour, startTour } from '../nav/tour';
@@ -103,7 +103,35 @@ function Joystick() {
   );
 }
 
+/** The bottom of the screen holds the buttons (on narrow screens), the tour or time bar and a
+ * unit's card. Their heights change with wrapping, so the card and bars are stacked by measure. */
+function useBottomStack(hud: React.RefObject<HTMLDivElement | null>, entered: boolean) {
+  useLayoutEffect(() => {
+    const el = hud.current;
+    if (!el) return;
+    const tools = el.querySelector<HTMLElement>('.tools');
+    const bars = el.querySelector<HTMLElement>('.bars');
+    const update = () => {
+      const r = tools?.getBoundingClientRect();
+      const atBottom = !!r && r.top > el.clientHeight / 2;
+      const base = atBottom && r ? el.clientHeight - r.top + 8 : 20;
+      const bh = bars?.offsetHeight ?? 0;
+      // on wide screens the card sits left of a centred bar and only moves up if the two would meet
+      const meets = bh > 0 && (atBottom || (bars?.getBoundingClientRect().left ?? 0) < 20 + 330 + 12);
+      el.style.setProperty('--bars-bottom', `${base}px`);
+      el.style.setProperty('--card-bottom', `${base + (meets ? bh + 8 : 0)}px`);
+    };
+    const ro = new ResizeObserver(update);
+    if (tools) ro.observe(tools);
+    if (bars) ro.observe(bars);
+    ro.observe(el);
+    update();
+    return () => ro.disconnect();
+  }, [hud, entered]);
+}
+
 export function Hud() {
+  const hudRef = useRef<HTMLDivElement>(null);
   const entered = useStore((s) => s.entered);
   const room = useStore((s) => s.room);
   const view = useStore((s) => s.view);
@@ -113,6 +141,7 @@ export function Hud() {
   const sound = useStore((s) => s.sound);
   const tour = useStore((s) => s.tour.active);
   const dayOpen = useStore((s) => s.dayOpen);
+  useBottomStack(hudRef, entered);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.code !== 'Escape') return;
@@ -128,7 +157,7 @@ export function Hud() {
   const anyLit = UNITS.some((u) => !u.note && isLit(units[u.id]?.status));
   const set = useStore.getState().set;
   return (
-    <div className="hud">
+    <div className="hud" ref={hudRef}>
       <div className="where">
         <span className="mark">House, 2035</span>
         <span className="room">{view === 'dollhouse' ? 'Whole house' : roomName(room)}</span>
